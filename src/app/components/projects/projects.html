@@ -1,0 +1,48 @@
+<section id="projects" class="section projects-section">
+  <div class="container">
+    <div class="section-header">
+      <span>MY WORK</span>
+      <h2>Featured Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.id) {
+        <article class="project-card">
+          <div class="project-image">
+            <img [src]="project.image" [alt]="project.title" />
+          </div>
+
+          <div class="project-content">
+            <div class="project-body">
+              <h3>
+                {{ project.title }}
+              </h3>
+
+              <p>
+                {{ project.shortDescription }}
+              </p>
+            </div>
+
+            <div class="project-footer">
+              <!-- <div class="technology-list">
+                @for (technology of project.technologies; track technology) {
+                  <span>
+                    {{ technology }}
+                  </span>
+                }
+              </div> -->
+
+              <!-- أضيفي هذا الـ div هنا -->
+              <div class="project-actions">
+                <a [routerLink]="['/projects', project.id]" class="project-btn">
+                  <span>View Project</span>
+                  <span class="arrow">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

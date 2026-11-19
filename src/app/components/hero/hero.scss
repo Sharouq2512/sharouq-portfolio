@@ -1,0 +1,208 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 96px 5% 40px 5%; /* مسافة مريحة من الأعلى واليمين واليسار لمنع التصاق النص بالحافة */
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.12), transparent 35%),
+    linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+}
+
+/* دوائر الخلفية المتحركة ببطء */
+.background-circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    animation: slowFloat 18s infinite alternate ease-in-out;
+  }
+
+  .circle-1 {
+    width: 350px;
+    height: 350px;
+    background: var(--primary);
+    top: 15%;
+    left: 10%;
+    animation-duration: 22s;
+  }
+
+  .circle-2 {
+    width: 450px;
+    height: 450px;
+    background: #60a5fa;
+    bottom: 5%;
+    right: 10%;
+    animation-duration: 28s;
+  }
+
+  .circle-3 {
+    width: 300px;
+    height: 300px;
+    background: #93c5fd;
+    top: 50%;
+    left: 50%;
+    animation-duration: 20s;
+  }
+}
+
+@keyframes slowFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -40px) scale(1.08);
+  }
+  100% {
+    transform: translate(-30px, 30px) scale(0.95);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* دفع المحتوى لجهة اليسار */
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding-left: 20px; /* مسافة إضافية واضحة من حد اليسار */
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+.hero-text {
+  max-width: 780px;
+  text-align: left; /* محاذاة جميع النصوص لليسار */
+}
+
+.subtitle {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  color: var(--blue-dark);
+  font-size: clamp(45px, 7vw, 78px);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(90deg, var(--primary), #60a5fa);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.description {
+  max-width: 650px;
+  color: var(--text-light);
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: flex-start; /* محاذاة الأزرار لليسار */
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.hero-socials {
+  display: flex;
+  justify-content: flex-start;
+  gap: 15px;
+
+  .social-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-dark);
+    backdrop-filter: blur(5px);
+    transition: var(--transition);
+
+    i {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    &:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+
+      i {
+        color: white;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 96px 24px 40px 24px; /* ضمان وجود مسافة مريحة على الجوال أيضاً */
+  }
+
+  .hero-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 90vh;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .description {
+    max-width: 650px;
+    color: var(--text-light);
+    font-size: 17px;
+    margin-bottom: 35px;
+
+    strong {
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+  }
+}

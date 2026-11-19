@@ -1,0 +1,79 @@
+<nav class="navbar">
+  <div class="container navbar-content">
+    <!-- اسمك في أقصى اليسار -->
+    <a class="logo" href="#home"> SHAROUQ AL-BADI </a>
+
+    <!-- روابط الصفحات في المنتصف -->
+    <div class="nav-links" [class.active]="isMenuOpen">
+      <a href="#home" (click)="closeMenu()">Home</a>
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#skills" (click)="closeMenu()">Skills</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+      <a href="#projects" (click)="closeMenu()">Projects</a>
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+
+      <!-- قسم التواصل وزر تنزيل السي في داخل القائمة المتنقلة للشاشات الصغيرة -->
+      <div class="mobile-actions">
+        <div class="mobile-socials">
+          <a href="mailto:sharouqalbadi12@gmail.com" title="Email" (click)="closeMenu()">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a
+            href="https://github.com/Sharouq2512"
+            target="_blank"
+            title="GitHub"
+            (click)="closeMenu()"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+          <a
+            href="https://linkedin.com/in/sharouq-al-badi-a0a593381"
+            target="_blank"
+            title="LinkedIn"
+            (click)="closeMenu()"
+          >
+            <i class="fab fa-linkedin"></i>
+          </a>
+        </div>
+
+        <a
+          class="cv-button mobile-cv-btn"
+          href="assets/Sharouq_Al_Badi_Full_Stack_Developer_Cv.pdf"
+          download
+        >
+          Download CV
+        </a>
+      </div>
+    </div>
+
+    <!-- أزرار الإجراءات وأيقونات التواصل وزر السي في في أقصى اليمين -->
+    <div class="nav-right-group">
+      <div class="nav-actions">
+        <div class="social-icons">
+          <a href="mailto:sharouqalbadi12@gmail.com" title="Email"
+            ><i class="fas fa-envelope"></i
+          ></a>
+          <a href="https://github.com/Sharouq2512" target="_blank" title="GitHub"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="https://linkedin.com/in/sharouq-al-badi-a0a593381"
+            target="_blank"
+            title="LinkedIn"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+        </div>
+        <a class="cv-button" href="assets/Sharouq_Al_Badi_Full_Stack_Developer_Cv.pdf" download>
+          Download CV
+        </a>
+      </div>
+
+      <!-- زر الخطوط الثلاثة للشاشات الصغيرة (يبقى في أقصى اليمين عند التصغير) -->
+      <div class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</nav>

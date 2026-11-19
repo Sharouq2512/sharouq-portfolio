@@ -1,0 +1,36 @@
+<section id="experience" class="section experience-section">
+  <div class="container">
+    <div class="section-header">
+      <span>EXPERIENCE</span>
+      <h2>My Professional Experience</h2>
+    </div>
+
+    <div class="experience-list-container">
+      @for (item of experience; track item.company) {
+        <div class="experience-card">
+          <div class="experience-header">
+            <h3>{{ item.position }}</h3>
+            <h4>{{ item.company }}</h4>
+            <p class="period">{{ item.period }}</p>
+          </div>
+
+          <p class="exp-desc">
+            {{ item.description }}
+          </p>
+
+          <ul>
+            @for (responsibility of item.responsibilities; track responsibility) {
+              <li>{{ responsibility }}</li>
+            }
+          </ul>
+
+          <div class="technology-list">
+            @for (technology of item.technologies; track technology) {
+              <span>{{ technology }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

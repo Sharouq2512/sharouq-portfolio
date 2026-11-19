@@ -1,0 +1,53 @@
+.about-section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  box-sizing: border-box;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1100px; /* تم زيادة العرض ليكون الصندوق أكبر وأوسع */
+  margin: 0 auto;
+}
+
+.about-content {
+  width: 100%;
+  padding: 45px; /* زيادة الهامش الداخلي ليتناسب مع الحجم الجديد */
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+}
+
+.about-content p {
+  color: var(--text-light);
+  font-size: 16px;
+  margin-bottom: 20px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* التجاوب مع الشاشات الصغيرة (Responsive) */
+@media (max-width: 768px) {
+  .about-section {
+    min-height: auto;
+    padding: 60px 15px;
+  }
+
+  .about-content {
+    padding: 25px;
+  }
+
+  .about-content p {
+    font-size: 15px;
+  }
+}
